@@ -33,6 +33,9 @@ An ESP32-based smart shopping cart system that connects to Wi-Fi and integrates 
 
 ---
 
+<img width="2304" height="1728" alt="image" src="https://github.com/user-attachments/assets/231d0ff7-18c5-406c-8fc7-706c8c3096ef" />
+
+
 ## Setup & Installation
 
 1. **Install the Arduino IDE** and add board support for **ESP32** (or ESP8266 if running the legacy bridge sketch).
