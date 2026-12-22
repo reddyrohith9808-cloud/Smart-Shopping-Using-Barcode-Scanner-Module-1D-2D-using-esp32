@@ -53,6 +53,36 @@ An ESP32-based smart shopping cart system that connects to Wi-Fi and integrates 
    - Visit `http://<DEVICE_IP>/` from any device on the same Wi-Fi network.
 
 ---
+## flowchart 
+flowchart LR
+    subgraph Power["Power Supply"]
+        BAT["5V Battery / USB Power"]
+    end
+
+    subgraph Inputs["Inputs"]
+        SCAN["Waveshare 1D/2D Scanner<br/>(UART TX/RX)"]
+        LC["Load Cell (4-wire)"] --> HX["HX711 ADC<br/>(DT / SCK)"]
+    end
+
+    subgraph MCU["Controller"]
+        ESP["ESP32 DevKit<br/>(Wi-Fi + Web Server :80)"]
+    end
+
+    subgraph Outputs["Outputs & UI"]
+        LCD["I2C LCD 16x2 / 20x4<br/>(SDA / SCL)"]
+        BUZ["Buzzer / LED<br/>(Optional)"]
+        WEB["Browser Dashboard<br/>(Totals, Qty, Weight, Alerts)"]
+    end
+
+    BAT --> ESP
+    BAT --> HX
+    BAT --> LCD
+    SCAN -->|UART2| ESP
+    HX -->|GPIO| ESP
+    ESP -->|I2C| LCD
+    ESP -->|GPIO| BUZ
+    ESP <-->|Wi-Fi HTTP| WEB
+
 
 ## Serial Event Format (Current Web Node)
 
