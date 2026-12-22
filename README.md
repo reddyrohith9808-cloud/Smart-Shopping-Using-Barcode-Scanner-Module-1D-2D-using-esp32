@@ -75,7 +75,7 @@ The web server parser listens for newline-terminated lines at `115200` baud:
 - **Unique Item Limit:** `addItemCount()` tracks up to `MAX_UNIQUE = 20` distinct items and silently ignores additional unique items.
 - **Weight Line Parsing:** `Weight    : ` uses `s.indexOf('g')` without checking for `-1`.
 - **Manual Alert Reset:** `mismatch` remains active until a `=== NEW SESSION` line is received (adding a clear/acknowledge button on the web UI is a helpful next step).
-
+ 
 ---
 
 ## License
